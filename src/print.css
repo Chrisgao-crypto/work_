@@ -1,0 +1,21 @@
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .ticket-container, .ticket-container * {
+        visibility: visible;
+    }
+    .ticket-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+    /* Hide the tab headers and other UI elements if they are inside ticket-container (they shouldn't be based on structure) */
+    /* But if ticket-container is inside a tab pane, we need to make sure parent containers are not hiding it or interfering layout-wise */
+    /* Usually visibility:hidden on body and visible on child works, but positioning is key */
+}
